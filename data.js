@@ -25,13 +25,14 @@ const DATA = {
       name: "TrackEnsure ELD",
       org: "TrackEnsure",
       period: "2025 – present",
-      summary: "An electronic logging device system for US and Canadian fleets, certified by FMCSA and Transport Canada: hours-of-service compliance, DVIR inspections, IFTA fuel-tax tracking and DOT inspection mode.",
+      status: "MVP in progress",
+      summary: "A new Kotlin Multiplatform electronic logging device app that replaces the company's native one for US and Canadian fleets, built to FMCSA and Transport Canada ELD requirements: hours-of-service compliance, DVIR inspections, IFTA fuel-tax tracking and DOT inspection mode.",
       bullets: [
         "The app ingests continuous telemetry from vehicles over an unreliable link, so late, duplicate and out-of-order readings are the normal case. A gap in the record is a regulatory failure, which makes offline behaviour, reconciliation and background execution the core of the work.",
-        "Kotlin Multiplatform project: business logic lives in a shared module that is compiled into an iOS framework, with a SwiftUI and MVVM presentation layer on top. I built the iOS module from scratch and review all iOS work from four contributors.",
-        "Shipped under several white-label brands from one codebase. GitLab CI, SwiftLint as a build-tool plugin, per-brand configuration."
+        "Kotlin Multiplatform project: business logic lives in a shared module that is compiled into an iOS framework, with a SwiftUI and MVVM presentation layer on top. I am building the iOS app from scratch and review all iOS work from four contributors. MVP release planned for Q4 2026.",
+        "Built for several white-label brands from one codebase. GitLab CI, SwiftLint as a build-tool plugin, per-brand configuration."
       ],
-      tech: ["Swift", "SwiftUI", "Kotlin Multiplatform", "Realm", "MapLibre", "Keychain", "GitLab CI"]
+      tech: ["Swift", "SwiftUI", "Kotlin Multiplatform", "MapLibre", "Keychain", "GitLab CI"]
     },
     {
       name: "Yapartner",
@@ -40,7 +41,7 @@ const DATA = {
       summary: "A driver app for taxi, courier and delivery fleets across Kazakhstan, Uzbekistan, Kyrgyzstan and Georgia, shipped as a separate branded app per operator from one codebase.",
       bullets: [
         "Real-time shift tracking with a taximeter UI, balance and instant payouts, park and team administration, QR payments, Face ID and Touch ID, JWT auth. Two regions with separate backends.",
-        "Sole iOS engineer. UIKit and Storyboards with Combine, newer screens in SwiftUI. Charts, TinyConstraints, Kingfisher, Firebase. Per-brand Xcode targets; 140K+ lifetime downloads across the platform.",
+        "Sole iOS engineer. UIKit and Storyboards with Combine, newer screens in SwiftUI. Charts, TinyConstraints, Kingfisher, Firebase. Per-brand Xcode targets; 150K+ lifetime downloads and ~60K monthly active users (iOS + Android) across the platform.",
         "A dozen further brands have since been delisted as their operators wound down."
       ],
       tech: ["Swift", "UIKit", "SwiftUI", "Combine", "Firebase", "Kingfisher", "TinyConstraints", "CocoaPods", "SPM"],
@@ -110,7 +111,7 @@ const DATA = {
         "The only non-driver product of the four, and the one with the strictest correctness requirements — a signature that does not bind is worse than one that fails outright.",
         "SwiftUI throughout, Keychain-backed auth, embedded video for onboarding, Firebase."
       ],
-      tech: ["Swift", "SwiftUI", "Keychain", "Firebase", "StoreKit"]
+      tech: ["Swift", "SwiftUI", "Keychain", "Firebase"]
     },
     {
       name: "IronFleet",
@@ -134,7 +135,7 @@ const DATA = {
       period: "2025 – present",
       location: "remote",
       paragraphs: [
-        "US and Canada logistics tech. Built the iOS module of the ELD product from scratch — architecture, conventions, a SwiftUI and MVVM layer over shared Kotlin Multiplatform use cases. I review all iOS work from four contributors and stand in for the iOS lead when needed, including two spells covering the role while it was vacant."
+        "US and Canada logistics tech. Building from scratch the iOS app of a new Kotlin Multiplatform ELD app that replaces the company's native one — architecture, conventions, a SwiftUI and MVVM layer over shared Kotlin use cases. I review all iOS work from four contributors and covered iOS lead duties during two vacancy periods, about three months in total. Daily AI-assisted workflow with Claude Code: a staged agent pipeline with automated review agents and CI quality gates."
       ]
     },
     {
@@ -142,7 +143,7 @@ const DATA = {
       period: "2023 – 2026",
       location: "Kyiv",
       paragraphs: [
-        "Sole iOS engineer, full-time to 2025 and part-time since. Owned everything iOS across four codebases: architecture, releases, App Store publishing, the Apple Developer account and App Review communication."
+        "Sole iOS engineer, full-time until April 2025, then on a part-time contract until July 2026. Owned everything iOS across four codebases: architecture, releases, App Store publishing, the Apple Developer account and App Review communication."
       ]
     },
     {
@@ -162,7 +163,7 @@ const DATA = {
     { label: "Language and UI", items: "Swift, SwiftUI, UIKit, Combine, Swift Concurrency" },
     { label: "Architecture", items: "Clean Architecture, MVVM, MVP, multi-target white-label codebases" },
     { label: "Cross-platform", items: "Kotlin Multiplatform — consuming shared logic from iOS" },
-    { label: "Data and network", items: "URLSession, REST, GraphQL, Realm, Core Data, Keychain" },
+    { label: "Data and network", items: "URLSession, REST, GraphQL, Core Data, Keychain" },
     { label: "Platform", items: "APNs, Firebase, localization, App Store publishing end to end" },
     { label: "Process", items: "XCTest, code review, GitLab CI, SwiftLint, SPM, CocoaPods" }
   ],
