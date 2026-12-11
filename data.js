@@ -3,16 +3,29 @@
    by app.js. To add a project, append an object to DATA.projects.
    To add a job, append to DATA.experience. Nothing else changes.
 
-   The icon wall under the name is built automatically from every
-   `apps` array found in DATA.projects.
+   The app wall is built automatically from every `apps` array in
+   DATA.projects, one group per project. The first project is shown
+   as the wide featured card.
 ------------------------------------------------------------------ */
 
 const DATA = {
 
   /* -------------------------------------------------------------
+     STATS — the number strip under the hero.
+     value: "auto" counts every live app in DATA.projects.
+  ------------------------------------------------------------- */
+  stats: [
+    { value: "auto",    label: "apps live on the App Store" },
+    { value: "150K+",   label: "lifetime downloads on the Yapartner platform" },
+    { value: "~60K",    label: "monthly active users (iOS + Android)" },
+    { value: "1st try", label: "App Review pass for the KMP rewrite" }
+  ],
+
+  /* -------------------------------------------------------------
      PROJECTS — newest first. Only `name` is required.
      {
        name, org, period, status,
+       role, outcome, constraints,   // short lines shown as facts on the card
        summary:  "One or two sentences.",
        bullets:  ["..."],
        links:    [{ label, url }],
@@ -23,6 +36,9 @@ const DATA = {
   projects: [
     {
       name: "TrackEnsure ELD",
+      role: "One of two iOS engineers; laid most of the iOS architecture, review the iOS work of four Android KMP engineers.",
+      outcome: "Ensi Log shipped December 2026, replacing the native app under the same bundle ID. Passed App Review on the first submission.",
+      constraints: "FMCSA / Transport Canada rules, offline-first, Bluetooth ELD pairing, no lost records.",
       org: "TrackEnsure",
       period: "2025 – present",
       status: "Live on the App Store",
@@ -39,6 +55,8 @@ const DATA = {
     },
     {
       name: "Yapartner",
+      role: "Sole iOS engineer.",
+      outcome: "29 branded apps from one codebase; 150K+ downloads, ~60K MAU across the platform.",
       org: "Fleet Soft",
       period: "2023 – 2026",
       summary: "A driver app for taxi, courier and delivery fleets across Kazakhstan, Uzbekistan, Kyrgyzstan and Georgia, shipped as a separate branded app per operator from one codebase.",
@@ -82,6 +100,8 @@ const DATA = {
     },
     {
       name: "Driver Pro",
+      role: "Sole iOS engineer.",
+      outcome: "13 live brands, 28 build configurations, SwiftUI-first rebuild.",
       org: "Fleet Soft",
       period: "2024 – 2026",
       summary: "Second-generation driver platform, rebuilt SwiftUI-first on a separate codebase, with the same white-label model: one target per brand over a shared core.",
@@ -107,6 +127,8 @@ const DATA = {
     },
     {
       name: "FleetSoft.Doc",
+      role: "Sole iOS engineer.",
+      outcome: "In-app contract signing with OTP: correctness over convenience.",
       org: "Fleet Soft",
       period: "2024 – 2026",
       summary: "Document flow for sole proprietors: contracts signed inside the app (signing runs server-side) with OTP confirmation, plus registration and subscription payments.",
@@ -118,6 +140,8 @@ const DATA = {
     },
     {
       name: "IronFleet",
+      role: "Sole iOS engineer.",
+      outcome: "Real-time vehicle status and accounting for rental operators.",
       org: "Fleet Soft",
       period: "2024 – 2026",
       summary: "Car-rental fleet management: real-time vehicle status and financial accounting for operators. SwiftUI, Swift-JWT, Keychain.",
