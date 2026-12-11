@@ -25,14 +25,17 @@ const DATA = {
       name: "TrackEnsure ELD",
       org: "TrackEnsure",
       period: "2025 – present",
-      status: "MVP in progress",
-      summary: "A new Kotlin Multiplatform electronic logging device app that replaces the company's native one for US and Canadian fleets, built to FMCSA and Transport Canada ELD requirements: hours-of-service compliance, DVIR inspections, IFTA fuel-tax tracking and DOT inspection mode.",
+      status: "Live on the App Store",
+      summary: "A new Kotlin Multiplatform electronic logging device app that replaces the company's native one for US and Canadian fleets, built to FMCSA and Transport Canada ELD requirements: hours-of-service logs, DVIR inspections, fuel receipts and DOT inspection mode.",
       bullets: [
-        "The app ingests continuous telemetry from vehicles over an unreliable link, so late, duplicate and out-of-order readings are the normal case. A gap in the record is a regulatory failure, which makes offline behaviour, reconciliation and background execution the core of the work.",
-        "Kotlin Multiplatform project: business logic lives in a shared module that is compiled into an iOS framework, with a SwiftUI and MVVM presentation layer on top. I am building the iOS app from scratch and review all iOS work from four contributors. MVP release planned for Q4 2026.",
+        "Drivers rely on it for a legally valid record of their hours, and it pairs with an in-cab ELD device over Bluetooth, so the app has to keep working offline and sync without losing a record.",
+        "Kotlin Multiplatform project: business logic lives in a shared module compiled into an iOS framework, with a SwiftUI and MVVM-C layer on top, organised by Clean Architecture. I'm one of two iOS engineers alongside an iOS tech lead; I laid most of the iOS architecture and review the iOS features that four Android KMP engineers build with AI. The first brand, Ensi Log, shipped to the App Store in December 2026, replacing the brand's previous native app under the same bundle ID; it passed App Review on the first submission.",
         "Built for several white-label brands from one codebase. GitLab CI, SwiftLint as a build-tool plugin, per-brand configuration."
       ],
-      tech: ["Swift", "SwiftUI", "Kotlin Multiplatform", "MapLibre", "Keychain", "GitLab CI"]
+      tech: ["Swift", "SwiftUI", "Kotlin Multiplatform", "Clean Architecture", "Keychain", "Swift Testing", "GitLab CI"],
+      apps: [
+        { id: "6753078652", name: "Ensi Log", icon: "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/1d/a2/8b/1da28bd2-b584-f43c-bbcc-f86f0f96a118/AppIconEnsi-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg" }
+      ]
     },
     {
       name: "Yapartner",
@@ -106,7 +109,7 @@ const DATA = {
       name: "FleetSoft.Doc",
       org: "Fleet Soft",
       period: "2024 – 2026",
-      summary: "Document flow for sole proprietors: contracts signed end to end inside the app, with a digital signature and OTP confirmation, plus registration and subscription payments.",
+      summary: "Document flow for sole proprietors: contracts signed inside the app (signing runs server-side) with OTP confirmation, plus registration and subscription payments.",
       bullets: [
         "The only non-driver product of the four, and the one with the strictest correctness requirements — a signature that does not bind is worse than one that fails outright.",
         "SwiftUI throughout, Keychain-backed auth, embedded video for onboarding, Firebase."
@@ -135,7 +138,7 @@ const DATA = {
       period: "2025 – present",
       location: "remote",
       paragraphs: [
-        "US and Canada logistics tech. Building from scratch the iOS app of a new Kotlin Multiplatform ELD app that replaces the company's native one — architecture, conventions, a SwiftUI and MVVM layer over shared Kotlin use cases. I review all iOS work from four contributors and covered iOS lead duties during two vacancy periods, about three months in total. Daily AI-assisted workflow with Claude Code: a staged agent pipeline with automated review agents and CI quality gates."
+        "US and Canada logistics tech. Building from scratch the iOS app of a new Kotlin Multiplatform ELD app that replaces the company's native one — architecture, conventions, a SwiftUI and MVVM-C layer over shared Kotlin use cases. One of two iOS engineers alongside an iOS tech lead: I laid most of the iOS architecture, review the iOS features that four Android KMP engineers build with AI, and covered iOS lead duties during two vacancy periods, about three months in total. The first brand, Ensi Log, shipped to the App Store in December 2026, replacing its native predecessor. Daily AI-assisted workflow with Claude Code: a staged agent pipeline with automated review agents and CI quality gates."
       ]
     },
     {
@@ -163,9 +166,9 @@ const DATA = {
     { label: "Language and UI", items: "Swift, SwiftUI, UIKit, Combine, Swift Concurrency" },
     { label: "Architecture", items: "Clean Architecture, MVVM, MVP, multi-target white-label codebases" },
     { label: "Cross-platform", items: "Kotlin Multiplatform — consuming shared logic from iOS" },
-    { label: "Data and network", items: "URLSession, REST, GraphQL, Core Data, Keychain" },
+    { label: "Data and network", items: "URLSession, REST, offline-first sync, Core Data, Keychain" },
     { label: "Platform", items: "APNs, Firebase, localization, App Store publishing end to end" },
-    { label: "Process", items: "XCTest, code review, GitLab CI, SwiftLint, SPM, CocoaPods" }
+    { label: "Process", items: "XCTest, Swift Testing, code review, GitLab CI, SwiftLint, SPM, CocoaPods" }
   ],
 
   /* -------------------------------------------------------------
