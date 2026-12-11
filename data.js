@@ -37,7 +37,7 @@ const DATA = {
   ------------------------------------------------------------- */
   projects: [
     {
-      name: "TrackEnsure ELD",
+      name: "Ensi Log",
       role: "One of two iOS engineers; laid most of the iOS architecture, review the iOS work of four Android KMP engineers.",
       outcome: "Ensi Log shipped December 2026, replacing the native app under the same bundle ID. Passed App Review on the first submission.",
       constraints: "FMCSA / Transport Canada rules, offline-first, Bluetooth ELD pairing, no lost records.",
