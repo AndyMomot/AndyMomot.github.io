@@ -109,10 +109,19 @@
   set('#skills', renderSkills(DATA.skills));
   document.querySelectorAll('section.block').forEach(s => { if (!s.innerHTML.trim()) s.hidden = true; });
 
-  /* sections are filled by script, so a #hash link landed before they had height: jump again */
+  /* sections are filled by script, so a #hash link landed before they had height: jump again,
+     and once more after fonts load (text reflows), unless the visitor has started scrolling */
   if (location.hash.length > 1) {
     const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    if (target) target.scrollIntoView({ behavior: 'instant', block: 'start' });
+    if (target) {
+      let touched = false;
+      const stop = () => { touched = true; };
+      ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(e => addEventListener(e, stop, { once: true, passive: true }));
+      const jump = () => { if (!touched) target.scrollIntoView({ behavior: 'instant', block: 'start' }); };
+      jump();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(jump));
+      addEventListener('load', () => requestAnimationFrame(jump), { once: true });
+    }
   }
 
   /* ---------- theme toggle (saved choice is applied in <head>) ---------- */

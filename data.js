@@ -1,7 +1,9 @@
 /* ------------------------------------------------------------------
    Everything on the page lives here. The page is rendered from DATA
    by app.js. To add a project, append an object to DATA.projects.
-   To add a job, append to DATA.experience. Nothing else changes.
+   To add a job, append to DATA.experience. Nothing else changes,
+   except: bump the ?v= number on data.js in index.html, so visitors
+   don't get a cached copy (GitHub Pages caches files for 10 minutes).
 
    The app wall is built automatically from every `apps` array in
    DATA.projects, one group per project. The first project is shown
